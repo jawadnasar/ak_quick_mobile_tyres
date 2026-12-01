@@ -9,6 +9,7 @@ use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LegalController;
+use App\Http\Controllers\LocationController;
 use App\Http\Controllers\PortfolioController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ServiceController;
@@ -41,6 +42,9 @@ Route::get('/services/{slug}', [ServiceController::class, 'show'])->name('servic
 
 Route::get('/portfolio', [PortfolioController::class, 'index'])->name('portfolio');
 Route::get('/portfolio/{project}', [PortfolioController::class, 'show'])->name('portfolio.show');
+
+Route::get('/locations', [LocationController::class, 'index'])->name('locations');
+Route::get('/locations/{slug}', [LocationController::class, 'show'])->name('locations.show');
 
 Route::get('/contact', [ContactController::class, 'index'])->name('contact');
 Route::get('/request-a-quote', [ContactController::class, 'quote'])->name('quote');

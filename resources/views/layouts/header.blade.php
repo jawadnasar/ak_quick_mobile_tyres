@@ -29,6 +29,7 @@
                     <a href="{{ route('home') }}" class="{{ $navLinkClass($currentRoute === 'home') }}">Home</a>
                     <a href="{{ route('services') }}" class="{{ $navLinkClass(str_starts_with($currentRoute ?? '', 'services')) }}">Services</a>
                     <a href="{{ route('about-us') }}" class="{{ $navLinkClass($currentRoute === 'about-us') }}">About Us</a>
+                    <a href="{{ route('locations') }}" class="{{ $navLinkClass(str_starts_with($currentRoute ?? '', 'locations')) }}">Locations</a>
                     <a href="{{ route('contact') }}" class="{{ $navLinkClass($currentRoute === 'contact') }}">Contact</a>
                 </nav>
 
@@ -93,6 +94,7 @@
                 <a href="{{ route('home') }}" @click="close()" class="rounded-md px-4 py-3 text-base font-semibold text-white hover:bg-white/10">Home</a>
                 <a href="{{ route('services') }}" @click="close()" class="rounded-md px-4 py-3 text-base font-semibold text-white hover:bg-white/10">Services</a>
                 <a href="{{ route('about-us') }}" @click="close()" class="rounded-md px-4 py-3 text-base font-semibold text-white hover:bg-white/10">About Us</a>
+                <a href="{{ route('locations') }}" @click="close()" class="rounded-md px-4 py-3 text-base font-semibold text-white hover:bg-white/10">Locations</a>
                 <a href="{{ route('contact') }}" @click="close()" class="rounded-md px-4 py-3 text-base font-semibold text-white hover:bg-white/10">Contact</a>
                 <a href="{{ route('quote') }}" @click="close()" class="btn-secondary-invert mt-4 text-center">Request a Quote</a>
                 <a href="{{ $tel }}" @click="close()" class="btn-on-brand mt-2 text-center">

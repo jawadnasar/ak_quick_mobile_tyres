@@ -53,6 +53,7 @@
                     <li><a href="{{ route('home') }}" class="hover:text-white">Home</a></li>
                     <li><a href="{{ route('about-us') }}" class="hover:text-white">About Us</a></li>
                     <li><a href="{{ route('services') }}" class="hover:text-white">Services</a></li>
+                    <li><a href="{{ route('locations') }}" class="hover:text-white">Locations</a></li>
                     <li><a href="{{ route('contact') }}" class="hover:text-white">Contact</a></li>
                     <li><a href="{{ route('quote') }}" class="hover:text-white">Request a Quote</a></li>
                 </ul>
