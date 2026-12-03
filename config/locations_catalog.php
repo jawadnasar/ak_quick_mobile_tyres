@@ -20,4 +20,21 @@ return [
             ['question' => 'What does it cost?', 'answer' => 'The price depends on the job and the vehicle. We confirm the full price on the phone before we travel, so you know the cost before we set off.'],
         ],
     ],
+    [
+        'slug' => 'dorking',
+        'title' => 'Dorking',
+        'area' => 'Surrey',
+        'short_description' => 'Mobile tyre fitting in Dorking, Westcott, Brockham and the villages around them. You hear the price and an arrival time before we set off.',
+        'icon' => 'fa-solid fa-location-dot',
+        'faq' => [
+            ['question' => 'Do you cover Dorking?', 'answer' => 'Yes. Our base is in Crawley and our van drives to Dorking and the villages nearby. Call 07405 726167 and say where you are. A price and a time come first, then the van sets off.'],
+            ['question' => 'How long will you take to reach Dorking?', 'answer' => 'Rome2rio puts the drive from Crawley to Dorking at about 14 miles and 27 minutes. Hills, lanes and traffic can add to that. The time we quote on the phone reflects where our van is at that moment.'],
+            ['question' => 'Can you come to a village or a country lane?', 'answer' => 'Yes. We cover Westcott, Brockham, Westhumble, North Holmwood and other villages near Dorking. Give us the lane name, the nearest landmark and the direction you were heading, and we find you.'],
+            ['question' => 'Do you help at Box Hill and Leith Hill?', 'answer' => 'Yes, if we can reach the vehicle safely. Tell us the car park and the nearest entrance. National Trust and council car parks have their own rules, so check with the owner whether outside help is allowed.'],
+            ['question' => 'Which railway station are you near?', 'answer' => 'Dorking has three stations: Dorking, Dorking Deepdene and Dorking West. Tell us which one and which road or car park, and we meet you there.'],
+            ['question' => 'What if my phone has no signal?', 'answer' => 'Move to a safe place and try again. If the call cuts out, we ring you back on the number you gave. A walker, a neighbour or a pub landlord can also pass on where you are.'],
+            ['question' => 'Do you work at night around Dorking?', 'answer' => 'Our phone is staffed by a real person all night, every night of the week. Ring at 3am and you get the same answer as at 3pm.'],
+            ['question' => 'What does it cost?', 'answer' => 'Cost varies with the job and the vehicle. You hear the full figure on the call, before any wheel turns.'],
+        ],
+    ],
 ];

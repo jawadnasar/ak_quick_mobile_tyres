@@ -4,14 +4,22 @@
     $tel = 'tel:+' . config('company.phone_link');
     $servicesHero = asset('front-theme/assets/img/services_hero.png');
     $isHarrow = $location['slug'] === 'harrow-london';
+    $isDorking = $location['slug'] === 'dorking';
+    $isLongform = $isHarrow || $isDorking;
+    $heroTitle = $location['title'];
+    if ($isHarrow) {
+        $heroTitle = 'Mobile Tyre Help in Harrow: AK Team That comes to you';
+    } elseif ($isDorking) {
+        $heroTitle = 'Mobile Tyre Fitting in Dorking: Help in the Surrey Hills, Sent from Crawley';
+    }
 @endphp
 
 @section('content')
 <x-page-hero
-    :title="$isHarrow ? 'Mobile Tyre Help in Harrow: A Crawley Team That Comes to You' : $location['title']"
+    :title="$heroTitle"
     :image="$servicesHero"
     position="center"
-    :heading-class="$isHarrow ? 'font-display text-[1.65rem] font-bold leading-[1.15] tracking-tight text-white sm:text-3xl lg:text-4xl' : 'font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl'"
+    :heading-class="$isLongform ? 'font-display text-[1.65rem] font-bold leading-[1.15] tracking-tight text-white sm:text-3xl lg:text-4xl' : 'font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl'"
     :breadcrumb="[
         ['label' => 'Home', 'url' => route('home')],
         ['label' => 'Locations', 'url' => route('locations')],
@@ -21,13 +29,29 @@
     @if($isHarrow)
         <div class="flex flex-col">
             <div class="order-2 sm:order-1">
-                <p class="text-[15px] font-normal leading-relaxed sm:text-base lg:text-lg">Stuck in Harrow with a tyre problem? {{ config('company.short_name') }} is a mobile tyre company based in Crawley, West Sussex, and we travel to drivers across Harrow and the HA postcode areas. Our phone is answered 24 hours a day, 7 days a week. Tell us your postcode, the road you are on and what has happened. We give you the price and a realistic arrival time before we set off. We are not parked round the corner, and we will not pretend to be. Call <a href="{{ $tel }}" class="whitespace-nowrap font-semibold text-white underline decoration-white/40 underline-offset-2">{{ config('company.phone') }}</a>.</p>
+                <p class="text-[15px] font-normal leading-relaxed sm:text-base lg:text-lg">Stuck in Harrow with a tyre problem? {{ config('company.short_name') }} is a mobile tyre company covering drivers across Harrow and the HA postcode areas. Our phone is answered 24 hours a day, 7 days a week. Tell us your postcode, the road you are on and what has happened, and we will arrange for the member of our team nearest to you to reach you. We give you the price and a realistic arrival time before anyone sets off. Contact us first and we will organise nearby support. Call <a href="{{ $tel }}" class="whitespace-nowrap font-semibold text-white underline decoration-white/40 underline-offset-2">{{ config('company.phone') }}</a>.</p>
                 <ul class="mt-4 space-y-2 text-[15px] leading-relaxed sm:text-base lg:text-lg">
-                    <li>We come to Harrow from our Crawley base</li>
                     <li>Phone answered day and night, including bank holidays</li>
                     <li>Price confirmed before we travel</li>
                     <li>An honest arrival time, given on the call</li>
                     <li>Home, work, car park or a safe roadside spot</li>
+                </ul>
+            </div>
+            <a href="{{ $tel }}" class="btn-on-brand order-1 mb-5 w-full sm:order-2 sm:mb-0 sm:mt-6 sm:w-auto">
+                <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                Call {{ config('company.phone') }}
+            </a>
+        </div>
+    @elseif($isDorking)
+        <div class="flex flex-col">
+            <div class="order-2 sm:order-1">
+                <p class="text-[15px] font-normal leading-relaxed sm:text-base lg:text-lg">A flat tyre on a hill lane is a long way from the nearest garage. {{ config('company.short_name') }} is a Crawley business, and our van drives out to Dorking, Westcott, Brockham and the villages around them. We fit and fix tyres on your drive, at your workplace, in a car park or at a safe spot beside the road. A real person picks up our phone at any hour, every day of the week. You hear the price and an arrival time before the van leaves. Call <a href="{{ $tel }}" class="whitespace-nowrap font-semibold text-white underline decoration-white/40 underline-offset-2">{{ config('company.phone') }}</a>.</p>
+                <ul class="mt-4 space-y-2 text-[15px] leading-relaxed sm:text-base lg:text-lg">
+                    <li>Based in Crawley, about 14 miles from Dorking</li>
+                    <li>Phone answered day and night, bank holidays too</li>
+                    <li>Price agreed before we travel</li>
+                    <li>Town streets, village lanes and hill car parks</li>
+                    <li>An arrival time you can plan around, given on the call</li>
                 </ul>
             </div>
             <a href="{{ $tel }}" class="btn-on-brand order-1 mb-5 w-full sm:order-2 sm:mb-0 sm:mt-6 sm:w-auto">
@@ -44,6 +68,12 @@
 <section class="section-padding bg-ink-50">
     <div class="container-site">
         @include('locations.partials.harrow-london')
+    </div>
+</section>
+@elseif($isDorking)
+<section class="section-padding bg-ink-50">
+    <div class="container-site">
+        @include('locations.partials.dorking')
     </div>
 </section>
 @else
@@ -92,6 +122,9 @@
         @if($isHarrow)
         <h2 class="font-display text-2xl font-bold tracking-tight text-white text-balance sm:text-3xl">Call for help in Harrow</h2>
         <p class="mx-auto mt-4 max-w-2xl text-brand-50/90">Call {{ config('company.phone') }}, day or night. Tell us your postcode, the road and what has happened. We quote the price and the arrival time before we set off.</p>
+        @elseif($isDorking)
+        <h2 class="font-display text-2xl font-bold tracking-tight text-white text-balance sm:text-3xl">Stuck near Dorking and need a tyre fitter?</h2>
+        <p class="mx-auto mt-4 max-w-2xl text-brand-50/90">Ring {{ config('company.phone') }} at any hour. Give us the lane, the village and the problem. We answer with a price and a time, and only then do we drive out.</p>
         @else
         <h2 class="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">Book mobile help in {{ $location['title'] }}</h2>
         <p class="mx-auto mt-4 max-w-2xl text-brand-50/90">Call {{ config('company.phone') }}. We answer 24 hours a day, 7 days a week. Tell us the vehicle and where you are. We give you a price and an arrival time before we travel.</p>
