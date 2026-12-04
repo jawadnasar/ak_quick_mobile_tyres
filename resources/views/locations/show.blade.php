@@ -5,12 +5,15 @@
     $servicesHero = asset('front-theme/assets/img/services_hero.png');
     $isHarrow = $location['slug'] === 'harrow-london';
     $isDorking = $location['slug'] === 'dorking';
-    $isLongform = $isHarrow || $isDorking;
+    $isGatwick = $location['slug'] === 'gatwick';
+    $isLongform = $isHarrow || $isDorking || $isGatwick;
     $heroTitle = $location['title'];
     if ($isHarrow) {
         $heroTitle = 'Mobile Tyre Help in Harrow: AK Team That comes to you';
     } elseif ($isDorking) {
         $heroTitle = 'Mobile Tyre Fitting in Dorking: Help in the Surrey Hills, Sent from Crawley';
+    } elseif ($isGatwick) {
+        $heroTitle = 'Mobile Tyre Fitting at Gatwick: Tyre and Battery Help Minutes from the Airport';
     }
 @endphp
 
@@ -59,6 +62,22 @@
                 Call {{ config('company.phone') }}
             </a>
         </div>
+    @elseif($isGatwick)
+        <div class="flex flex-col">
+            <div class="order-2 sm:order-1">
+                <p class="text-[15px] font-normal leading-relaxed sm:text-base lg:text-lg">You land after a long trip, walk to the car park and find a flat tyre. Or you are about to leave for a flight and the car will not move. Our van comes to your car at the airport area, at a hotel, at work or beside the road nearby. A real person answers our phone at any hour, every day of the week. You hear the price and an arrival time before we set off. Call <a href="{{ $tel }}" class="whitespace-nowrap font-semibold text-white underline decoration-white/40 underline-offset-2">{{ config('company.phone') }}</a>.</p>
+                <ul class="mt-4 space-y-2 text-[15px] leading-relaxed sm:text-base lg:text-lg">
+                    <li>Calls answered at night, at weekends and on bank holidays</li>
+                    <li>Usual arrival time 30 to 60 minutes</li>
+                    <li>Price agreed before we travel</li>
+                    <li>Help for travellers, airport staff and local drivers</li>
+                </ul>
+            </div>
+            <a href="{{ $tel }}" class="btn-on-brand order-1 mb-5 w-full sm:order-2 sm:mb-0 sm:mt-6 sm:w-auto">
+                <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                Call {{ config('company.phone') }}
+            </a>
+        </div>
     @else
         {{ $location['short_description'] }}
     @endif
@@ -74,6 +93,12 @@
 <section class="section-padding bg-ink-50">
     <div class="container-site">
         @include('locations.partials.dorking')
+    </div>
+</section>
+@elseif($isGatwick)
+<section class="section-padding bg-ink-50">
+    <div class="container-site">
+        @include('locations.partials.gatwick')
     </div>
 </section>
 @else
@@ -125,6 +150,9 @@
         @elseif($isDorking)
         <h2 class="font-display text-2xl font-bold tracking-tight text-white text-balance sm:text-3xl">Stuck near Dorking and need a tyre fitter?</h2>
         <p class="mx-auto mt-4 max-w-2xl text-brand-50/90">Ring {{ config('company.phone') }} at any hour. Give us the lane, the village and the problem. We answer with a price and a time, and only then do we drive out.</p>
+        @elseif($isGatwick)
+        <h2 class="font-display text-2xl font-bold tracking-tight text-white text-balance sm:text-3xl">Need a mobile tyre fitter at Gatwick?</h2>
+        <p class="mx-auto mt-4 max-w-2xl text-brand-50/90">Ring {{ config('company.phone') }} at any hour. Name the terminal, the car park or the road, and say what has gone wrong. We reply with a price and a time, then we drive out.</p>
         @else
         <h2 class="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">Book mobile help in {{ $location['title'] }}</h2>
         <p class="mx-auto mt-4 max-w-2xl text-brand-50/90">Call {{ config('company.phone') }}. We answer 24 hours a day, 7 days a week. Tell us the vehicle and where you are. We give you a price and an arrival time before we travel.</p>

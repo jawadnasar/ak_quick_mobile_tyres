@@ -37,4 +37,22 @@ return [
             ['question' => 'What does it cost?', 'answer' => 'Cost varies with the job and the vehicle. You hear the full figure on the call, before any wheel turns.'],
         ],
     ],
+    [
+        'slug' => 'gatwick',
+        'title' => 'Gatwick',
+        'area' => 'West Sussex',
+        'short_description' => 'Mobile tyre and battery help at Gatwick Airport, at a hotel, at work or beside the road nearby. You hear the price and an arrival time before we set off.',
+        'icon' => 'fa-solid fa-location-dot',
+        'faq' => [
+            ['question' => 'Do you cover Gatwick Airport?', 'answer' => 'Yes. We are based in Crawley and the airport is on our doorstep. Ring 07405 726167, tell us where the car is, and you hear a price and a time before the van leaves.'],
+            ['question' => 'How long will you take to reach Gatwick?', 'answer' => 'Rome2rio lists the trip from Gatwick to Crawley at 4.9 miles and about 8 minutes by taxi. Our usual arrival time is 30 to 60 minutes. We confirm the time on the phone.'],
+            ['question' => 'Is Gatwick in Surrey or West Sussex?', 'answer' => 'Wikipedia places Gatwick Airport in Crawley, West Sussex. The nearby town of Horley is in Surrey, with an RH6 postcode.'],
+            ['question' => 'Can you come to a car park at the North or South Terminal?', 'answer' => 'Yes, if we can reach the car safely. Tell us the terminal, the car park and the level or row. Check with the operator first whether outside help is allowed on site.'],
+            ['question' => 'My car will not start after a holiday. Can you help?', 'answer' => 'Yes. A battery can lose charge while a car sits unused, says Kwik Fit. We can jump start the car, test the battery and fit a new one where needed. Tell us the car park and the make of the car.'],
+            ['question' => 'What should I do if a tyre goes on the M23?', 'answer' => 'Go left, get safe and get help, says National Highways. Stay away from the carriageway and do not work on the car in a live lane. Ring us once you are somewhere safe.'],
+            ['question' => 'Can you help if my flight lands at night?', 'answer' => 'Yes. Our phone is staffed all night, every night. A late landing is no problem, because someone picks up and tells you what we can do and when.'],
+            ['question' => 'Do you fit tyres at hotels near the airport?', 'answer' => 'Yes, if we can reach the vehicle safely. Give us the hotel name and say where the car is parked. If the car park is private, ask the hotel first.'],
+            ['question' => 'What does it cost?', 'answer' => 'The cost depends on the work and the vehicle. We give you the total on the phone, before we set off.'],
+        ],
+    ],
 ];
