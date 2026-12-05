@@ -55,4 +55,22 @@ return [
             ['question' => 'What does it cost?', 'answer' => 'The cost depends on the work and the vehicle. We give you the total on the phone, before we set off.'],
         ],
     ],
+    [
+        'slug' => 'horsham',
+        'title' => 'Horsham',
+        'area' => 'West Sussex',
+        'short_description' => 'Mobile tyre fitting in Horsham, its villages and on the main roads. You know the cost and the arrival time before we leave.',
+        'icon' => 'fa-solid fa-location-dot',
+        'faq' => [
+            ['question' => 'Do you cover Horsham?', 'answer' => 'Yes. Our base is Crawley, and the van drives to Horsham and its villages. Ring 07405 726167 and say where you are. We quote a price and a time first, then we go.'],
+            ['question' => 'How long will you take to reach Horsham?', 'answer' => 'Rome2rio lists the drive from Crawley to Horsham at about 8 miles and 13 minutes. We usually arrive within 30 to 60 minutes, and we give you the exact time on the call.'],
+            ['question' => 'Which Horsham postcodes do you cover?', 'answer' => 'We cover Horsham town and the villages around it, including RH12 and RH13 addresses. If your postcode is not one of these, ring us and we say whether the van can reach you.'],
+            ['question' => 'Can you come to a tyre problem on the A24 or A264?', 'answer' => 'Yes, once you are somewhere safe. Tell us the road, your direction and the last junction. Stay well back from the traffic, and do not work on the car beside fast cars.'],
+            ['question' => 'Can you meet me at a railway station?', 'answer' => 'Yes, as long as the car is safe to reach. Horsham has three stations nearby: Horsham, Littlehaven and Christ\'s Hospital. Tell us which one and which car park, and we meet you there.'],
+            ['question' => 'Can you reach a village or a country lane?', 'answer' => 'Yes. We help in villages such as Rusper, Slinfold, Faygate and Warnham. Tell us the lane, a landmark close by and your direction of travel. That is enough for us to find you.'],
+            ['question' => 'Do you work at night around Horsham?', 'answer' => 'Yes. A real person takes calls through the night, so a ring at 2am gets the same reply as one at 2pm.'],
+            ['question' => 'Do you fit tyres on vans and 4x4s?', 'answer' => 'Yes. Tell us the make, model and registration, and say whether it is a van, a pickup or a 4x4. We then say what we can do on the call.'],
+            ['question' => 'What does it cost?', 'answer' => 'It varies with the job and the vehicle. We give you the full figure on the call, before the van leaves.'],
+        ],
+    ],
 ];

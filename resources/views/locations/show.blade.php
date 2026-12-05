@@ -6,7 +6,8 @@
     $isHarrow = $location['slug'] === 'harrow-london';
     $isDorking = $location['slug'] === 'dorking';
     $isGatwick = $location['slug'] === 'gatwick';
-    $isLongform = $isHarrow || $isDorking || $isGatwick;
+    $isHorsham = $location['slug'] === 'horsham';
+    $isLongform = $isHarrow || $isDorking || $isGatwick || $isHorsham;
     $heroTitle = $location['title'];
     if ($isHarrow) {
         $heroTitle = 'Mobile Tyre Help in Harrow: AK Team That comes to you';
@@ -14,6 +15,8 @@
         $heroTitle = 'Mobile Tyre Fitting in Dorking: Help in the Surrey Hills, Sent from Crawley';
     } elseif ($isGatwick) {
         $heroTitle = 'Mobile Tyre Fitting at Gatwick: Tyre and Battery Help Minutes from the Airport';
+    } elseif ($isHorsham) {
+        $heroTitle = 'Mobile Tyre Fitting in Horsham: Quick, Convenient and Right at Your Door';
     }
 @endphp
 
@@ -78,6 +81,22 @@
                 Call {{ config('company.phone') }}
             </a>
         </div>
+    @elseif($isHorsham)
+        <div class="flex flex-col">
+            <div class="order-2 sm:order-1">
+                <p class="text-[15px] font-normal leading-relaxed sm:text-base lg:text-lg">A flat tyre rarely picks a good moment. Maybe you are at the Carfax on market day, on the A24 at rush hour or on a dark lane near Rusper. We run {{ config('company.short_name') }} from Crawley, and Horsham is one of our nearest towns. Our van comes to your home, your work, a car park or a safe patch of verge. Someone picks up the phone day and night, all week long. Before we leave, you know the cost and the time we expect to arrive. Call <a href="{{ $tel }}" class="whitespace-nowrap font-semibold text-white underline decoration-white/40 underline-offset-2">{{ config('company.phone') }}</a>.</p>
+                <ul class="mt-4 space-y-2 text-[15px] leading-relaxed sm:text-base lg:text-lg">
+                    <li>Staffed phone line through the night and on bank holidays</li>
+                    <li>We usually arrive within 30 to 60 minutes</li>
+                    <li>Cost confirmed before the van leaves</li>
+                    <li>Help in the town, in villages and on main roads</li>
+                </ul>
+            </div>
+            <a href="{{ $tel }}" class="btn-on-brand order-1 mb-5 w-full sm:order-2 sm:mb-0 sm:mt-6 sm:w-auto">
+                <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                Call {{ config('company.phone') }}
+            </a>
+        </div>
     @else
         {{ $location['short_description'] }}
     @endif
@@ -99,6 +118,12 @@
 <section class="section-padding bg-ink-50">
     <div class="container-site">
         @include('locations.partials.gatwick')
+    </div>
+</section>
+@elseif($isHorsham)
+<section class="section-padding bg-ink-50">
+    <div class="container-site">
+        @include('locations.partials.horsham')
     </div>
 </section>
 @else
@@ -153,6 +178,9 @@
         @elseif($isGatwick)
         <h2 class="font-display text-2xl font-bold tracking-tight text-white text-balance sm:text-3xl">Need a mobile tyre fitter at Gatwick?</h2>
         <p class="mx-auto mt-4 max-w-2xl text-brand-50/90">Ring {{ config('company.phone') }} at any hour. Name the terminal, the car park or the road, and say what has gone wrong. We reply with a price and a time, then we drive out.</p>
+        @elseif($isHorsham)
+        <h2 class="font-display text-2xl font-bold tracking-tight text-white text-balance sm:text-3xl">Need mobile tyre fitting in Horsham?</h2>
+        <p class="mx-auto mt-4 max-w-2xl text-brand-50/90">Ring {{ config('company.phone') }} whatever the hour. Give us the road, the village or the car park and tell us the problem. We answer with a price and a time, and then the van sets off.</p>
         @else
         <h2 class="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">Book mobile help in {{ $location['title'] }}</h2>
         <p class="mx-auto mt-4 max-w-2xl text-brand-50/90">Call {{ config('company.phone') }}. We answer 24 hours a day, 7 days a week. Tell us the vehicle and where you are. We give you a price and an arrival time before we travel.</p>
