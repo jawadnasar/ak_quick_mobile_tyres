@@ -9,7 +9,10 @@
     $isHorsham = $location['slug'] === 'horsham';
     $isRedhill = $location['slug'] === 'redhill';
     $isWorthing = $location['slug'] === 'worthing';
-    $isLongform = $isHarrow || $isDorking || $isGatwick || $isHorsham || $isRedhill || $isWorthing;
+    $isGuildford = $location['slug'] === 'guildford';
+    $isMaidstone = $location['slug'] === 'maidstone';
+    $isEastbourne = $location['slug'] === 'eastbourne';
+    $isLongform = $isHarrow || $isDorking || $isGatwick || $isHorsham || $isRedhill || $isWorthing || $isGuildford || $isMaidstone || $isEastbourne;
     $heroTitle = $location['title'];
     if ($isHarrow) {
         $heroTitle = 'Mobile Tyre Help in Harrow: AK Team That comes to you';
@@ -23,6 +26,12 @@
         $heroTitle = 'Mobile Tyre Fitting in Redhill: Day or Night, We Come to You';
     } elseif ($isWorthing) {
         $heroTitle = 'Mobile Tyre Fitting in Worthing: From the Seafront to the South Downs';
+    } elseif ($isGuildford) {
+        $heroTitle = 'Mobile Tyre Fitting in Guildford: From the High Street to the Hog\'s Back';
+    } elseif ($isMaidstone) {
+        $heroTitle = 'Mobile Tyre Fitting in Maidstone: We Drive to You in Kent';
+    } elseif ($isEastbourne) {
+        $heroTitle = 'Mobile Tyre Fitting in Eastbourne: A Van at Your Door on the Sussex Coast';
     }
 @endphp
 
@@ -135,6 +144,58 @@
                 Call {{ config('company.phone') }}
             </a>
         </div>
+    @elseif($isGuildford)
+        <div class="flex flex-col">
+            <div class="order-2 sm:order-1">
+                <p class="text-[15px] font-normal leading-relaxed sm:text-base lg:text-lg">A tyre that fails on the Hog's Back, in a hospital car park or on a one way street in the town centre needs help quickly. {{ config('company.short_name') }} works from Crawley, and our van drives out to Guildford and the villages around it. We come to your house, your workplace, a car park or a safe patch of kerb. Our phone is answered by a person at every hour. You hear the price and a realistic arrival time before the van moves. Call <a href="{{ $tel }}" class="whitespace-nowrap font-semibold text-white underline decoration-white/40 underline-offset-2">{{ config('company.phone') }}</a>.</p>
+                <ul class="mt-4 space-y-2 text-[15px] leading-relaxed sm:text-base lg:text-lg">
+                    <li>We take calls overnight and on bank holidays</li>
+                    <li>No work starts until you accept the price</li>
+                    <li>An honest arrival time each time you ring</li>
+                    <li>We cover the centre, suburbs, villages and hills</li>
+                </ul>
+            </div>
+            <a href="{{ $tel }}" class="btn-on-brand order-1 mb-5 w-full sm:order-2 sm:mb-0 sm:mt-6 sm:w-auto">
+                <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                Call {{ config('company.phone') }}
+            </a>
+        </div>
+    @elseif($isMaidstone)
+        <div class="flex flex-col">
+            <div class="order-2 sm:order-1">
+                <p class="text-[15px] font-normal leading-relaxed sm:text-base lg:text-lg">Got a flat tyre in Maidstone? Call {{ config('company.short_name') }} on <a href="{{ $tel }}" class="whitespace-nowrap font-semibold text-white underline decoration-white/40 underline-offset-2">{{ config('company.phone') }}</a>. We bring a fitting van to your home, your workplace or the roadside, and we tell you the price before we add any travel. We answer the phone at any hour of the day or night.</p>
+                <p class="mt-4 text-[15px] font-semibold leading-relaxed sm:text-base lg:text-lg">Here is what you get:</p>
+                <ul class="mt-2 space-y-2 text-[15px] leading-relaxed sm:text-base lg:text-lg">
+                    <li>Mobile tyre fitting at your door, in a car park or at the roadside in Maidstone and the villages around it</li>
+                    <li>Emergency callouts, new tyres, puncture repair and more, all from one van</li>
+                    <li>A price before travel, so there are no surprises when we arrive</li>
+                    <li>A real person on the phone, day or night</li>
+                    <li>An honest arrival time, because our base is in Crawley, West Sussex</li>
+                </ul>
+            </div>
+            <a href="{{ $tel }}" class="btn-on-brand order-1 mb-5 w-full sm:order-2 sm:mb-0 sm:mt-6 sm:w-auto">
+                <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                Call {{ config('company.phone') }}
+            </a>
+        </div>
+    @elseif($isEastbourne)
+        <div class="flex flex-col">
+            <div class="order-2 sm:order-1">
+                <p class="text-[15px] font-normal leading-relaxed sm:text-base lg:text-lg">Flat tyre in Eastbourne? Ring {{ config('company.short_name') }}, <a href="{{ $tel }}" class="whitespace-nowrap font-semibold text-white underline decoration-white/40 underline-offset-2">{{ config('company.phone') }}</a>. We send a fitting van to your drive, your work car park or the side of the road, and you hear the price before we add any travel. Our phone is answered at any hour.</p>
+                <p class="mt-4 text-[15px] font-semibold leading-relaxed sm:text-base lg:text-lg">What you can expect from us:</p>
+                <ul class="mt-2 space-y-2 text-[15px] leading-relaxed sm:text-base lg:text-lg">
+                    <li>Mobile tyre fitting where your car is, from the seafront to the villages inland</li>
+                    <li>New tyres, puncture repair, emergency callouts and more from one van</li>
+                    <li>The price first, so you can say yes or no before we set off</li>
+                    <li>A person on the phone day and night</li>
+                    <li>A straight answer on timing, because we drive out from Crawley in West Sussex</li>
+                </ul>
+            </div>
+            <a href="{{ $tel }}" class="btn-on-brand order-1 mb-5 w-full sm:order-2 sm:mb-0 sm:mt-6 sm:w-auto">
+                <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                Call {{ config('company.phone') }}
+            </a>
+        </div>
     @else
         {{ $location['short_description'] }}
     @endif
@@ -174,6 +235,24 @@
 <section class="section-padding bg-ink-50">
     <div class="container-site">
         @include('locations.partials.worthing')
+    </div>
+</section>
+@elseif($isGuildford)
+<section class="section-padding bg-ink-50">
+    <div class="container-site">
+        @include('locations.partials.guildford')
+    </div>
+</section>
+@elseif($isMaidstone)
+<section class="section-padding bg-ink-50">
+    <div class="container-site">
+        @include('locations.partials.maidstone')
+    </div>
+</section>
+@elseif($isEastbourne)
+<section class="section-padding bg-ink-50">
+    <div class="container-site">
+        @include('locations.partials.eastbourne')
     </div>
 </section>
 @else
@@ -237,6 +316,15 @@
         @elseif($isWorthing)
         <h2 class="font-display text-2xl font-bold tracking-tight text-white text-balance sm:text-3xl">Need mobile tyre fitting in Worthing?</h2>
         <p class="mx-auto mt-4 max-w-2xl text-brand-50/90">Ring {{ config('company.phone') }} whenever you need us. Name the road, the district or the car park and describe the fault. A price and a time come back to you, and then we drive over.</p>
+        @elseif($isGuildford)
+        <h2 class="font-display text-2xl font-bold tracking-tight text-white text-balance sm:text-3xl">Need mobile tyre fitting in Guildford?</h2>
+        <p class="mx-auto mt-4 max-w-2xl text-brand-50/90">Ring {{ config('company.phone') }} at any hour. Say where you are and what has gone wrong. A price and a time come back to you, then the van heads to Guildford.</p>
+        @elseif($isMaidstone)
+        <h2 class="font-display text-2xl font-bold tracking-tight text-white text-balance sm:text-3xl">Need mobile tyre fitting in Maidstone?</h2>
+        <p class="mx-auto mt-4 max-w-2xl text-brand-50/90">Stuck with a flat tyre in Maidstone? Call {{ config('company.short_name') }} on {{ config('company.phone') }}. Tell us where you are, and we will give you a price and an honest arrival time.</p>
+        @elseif($isEastbourne)
+        <h2 class="font-display text-2xl font-bold tracking-tight text-white text-balance sm:text-3xl">Need mobile tyre fitting in Eastbourne?</h2>
+        <p class="mx-auto mt-4 max-w-2xl text-brand-50/90">Flat tyre in Eastbourne right now? Phone {{ config('company.short_name') }}, {{ config('company.phone') }}. Share your location and you get a price and a true arrival time.</p>
         @else
         <h2 class="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">Book mobile help in {{ $location['title'] }}</h2>
         <p class="mx-auto mt-4 max-w-2xl text-brand-50/90">Call {{ config('company.phone') }}. We answer 24 hours a day, 7 days a week. Tell us the vehicle and where you are. We give you a price and an arrival time before we travel.</p>
