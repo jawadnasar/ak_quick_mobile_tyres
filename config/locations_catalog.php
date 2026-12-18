@@ -163,4 +163,22 @@ return [
             ['question' => 'Do you fit tyres for vans and 4x4s in Eastbourne?', 'answer' => 'Yes. Read us the size on the tyre wall, or give us your plate, and we will explain what we can do for you.'],
         ],
     ],
+    [
+        'slug' => 'portsmouth',
+        'title' => 'Portsmouth',
+        'area' => 'Hampshire',
+        'short_description' => 'Mobile tyre fitting in Portsmouth, on Portsea Island and the towns beside it. You hear the price and a frank arrival time before the van leaves.',
+        'icon' => 'fa-solid fa-location-dot',
+        'faq' => [
+            ['question' => 'Do you come to Portsmouth from Crawley?', 'answer' => 'Yes. By road, Rome2rio shows 56.3 miles and 1 hour 9 minutes to Gunwharf Quays. The exact arrival time is given on the call, before you agree.'],
+            ['question' => 'How soon can a van reach me in Portsmouth?', 'answer' => 'It changes with our vans and the traffic, so no single time is promised for Portsmouth. A true figure is given when you phone.'],
+            ['question' => 'How much does a callout in Portsmouth cost?', 'answer' => 'The cost is set by the tyre, its size and the work needed. You are told before we drive out, and the decision stays with you.'],
+            ['question' => 'Do you answer calls at night?', 'answer' => 'Yes, the line is staffed round the clock. Share your location and we will tell you when a van could arrive.'],
+            ['question' => 'Can you fix a puncture at the roadside?', 'answer' => 'In many cases, yes, when the hole is small and the place is safe. If the tyre is past mending, a new one goes on.'],
+            ['question' => 'What should I do if a tyre fails on the M27 or M275?', 'answer' => 'National Highways says go left, get safe, get help. Get everybody clear of the traffic, then phone us with your junction or the last marker post you noticed.'],
+            ['question' => 'Can you fit tyres at my home or a car park?', 'answer' => 'Yes, provided the ground is flat and the space is safe. If the car park or site belongs to someone else, ask permission first.'],
+            ['question' => 'I have lost my locking wheel nut key. What can I do?', 'answer' => 'We can help. We remove the nut with care so the wheel is not harmed. Tell us your car make and model when you ring.'],
+            ['question' => 'Do you fit tyres on vans and 4x4s in Portsmouth?', 'answer' => 'Yes. Tell us the size on the tyre wall, or your number plate, and we will explain the options.'],
+        ],
+    ],
 ];
