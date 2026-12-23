@@ -35,6 +35,12 @@ class SitemapController extends Controller
             ];
         }
 
+        $urls = array_map(function (array $url) {
+            $url['loc'] = \App\Helpers\MetaHelper::preferredUrl($url['loc']);
+
+            return $url;
+        }, $urls);
+
         return response()->view('sitemap', compact('urls'))
             ->header('Content-Type', 'application/xml');
     }

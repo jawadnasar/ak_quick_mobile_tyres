@@ -181,4 +181,22 @@ return [
             ['question' => 'Do you fit tyres on vans and 4x4s in Portsmouth?', 'answer' => 'Yes. Tell us the size on the tyre wall, or your number plate, and we will explain the options.'],
         ],
     ],
+    [
+        'slug' => 'east-grinstead',
+        'title' => 'East Grinstead',
+        'area' => 'West Sussex',
+        'short_description' => 'Mobile tyre fitting in East Grinstead and the villages nearby. Crawley is just down the road, and you hear the price before any travel is added.',
+        'icon' => 'fa-solid fa-location-dot',
+        'faq' => [
+            ['question' => 'How fast can you reach me in East Grinstead?', 'answer' => 'Most visits in this area start 30 to 60 minutes after your call. Other jobs and the traffic can change that, so we confirm the time on the phone.'],
+            ['question' => 'Do you really cover East Grinstead from Crawley?', 'answer' => 'Yes. Rome2rio shows 9.3 miles and about 15 minutes by road, so the town sits near our base.'],
+            ['question' => 'How much does a callout cost?', 'answer' => 'Tyre type, size and the work needed set the cost. We say it before we drive out, and the decision is yours.'],
+            ['question' => 'Can I ring you in the middle of the night?', 'answer' => 'Yes, we pick up all night. Share your location and we will tell you how soon a van can come.'],
+            ['question' => 'Can you mend a puncture on the roadside?', 'answer' => 'Frequently we can, provided the hole is small and the spot is safe. A tyre beyond repair is swapped for a new one.'],
+            ['question' => 'What do I do if a tyre fails on the A22?', 'answer' => 'Reach a safe stopping place if possible, turn on your hazards and keep everyone back from the traffic. Then ring us and name the nearest junction or landmark.'],
+            ['question' => 'Can you fit tyres at my home or workplace?', 'answer' => 'Yes, so long as the ground is flat and the space is safe. If the land belongs to someone else, get their permission first.'],
+            ['question' => 'I lost the key to my locking wheel nut. What now?', 'answer' => 'That is something we handle. The nut comes off carefully, so the wheel is not damaged. Name your car make and model when you call.'],
+            ['question' => 'Do you fit tyres on vans and 4x4s?', 'answer' => 'Yes. Read out the size on the tyre wall, or your number plate, and we will explain what is possible.'],
+        ],
+    ],
 ];

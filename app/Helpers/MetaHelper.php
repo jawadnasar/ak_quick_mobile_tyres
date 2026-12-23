@@ -14,7 +14,7 @@ class MetaHelper
         $company = config('company');
         $description = $description ?? $company['description'];
         $image = $image ?? asset('front-theme/assets/img/hero-carousel/hero-carousel-1.webp');
-        $url = url()->current();
+        $url = self::preferredUrl(url()->current());
 
         return [
             'title' => $title,
@@ -66,6 +66,25 @@ class MetaHelper
         }
 
         return $schema;
+    }
+
+    public static function preferredUrl(string $url): string
+    {
+        $parts = parse_url($url);
+
+        if ($parts === false || empty($parts['host'])) {
+            return $url;
+        }
+
+        $host = strtolower($parts['host']);
+
+        if ($host !== 'www.akquickmobiletyres.co.uk' && $host !== 'akquickmobiletyres.co.uk') {
+            return $url;
+        }
+
+        $path = $parts['path'] ?? '';
+
+        return 'https://akquickmobiletyres.co.uk'.$path;
     }
 
     public static function faqSchema(array $faqs): array

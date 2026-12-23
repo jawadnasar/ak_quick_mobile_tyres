@@ -13,7 +13,8 @@
     $isMaidstone = $location['slug'] === 'maidstone';
     $isEastbourne = $location['slug'] === 'eastbourne';
     $isPortsmouth = $location['slug'] === 'portsmouth';
-    $isLongform = $isHarrow || $isDorking || $isGatwick || $isHorsham || $isRedhill || $isWorthing || $isGuildford || $isMaidstone || $isEastbourne || $isPortsmouth;
+    $isEastGrinstead = $location['slug'] === 'east-grinstead';
+    $isLongform = $isHarrow || $isDorking || $isGatwick || $isHorsham || $isRedhill || $isWorthing || $isGuildford || $isMaidstone || $isEastbourne || $isPortsmouth || $isEastGrinstead;
     $heroTitle = $location['title'];
     if ($isHarrow) {
         $heroTitle = 'Mobile Tyre Help in Harrow: AK Team That comes to you';
@@ -35,6 +36,8 @@
         $heroTitle = 'Mobile Tyre Fitting in Eastbourne: A Van at Your Door on the Sussex Coast';
     } elseif ($isPortsmouth) {
         $heroTitle = 'Mobile Tyre Fitting in Portsmouth: Help on the Island City and Beyond';
+    } elseif ($isEastGrinstead) {
+        $heroTitle = 'Mobile Tyre Fitting in East Grinstead: A Local Van, Day and Night';
     }
 @endphp
 
@@ -217,6 +220,24 @@
                 Call {{ config('company.phone') }}
             </a>
         </div>
+    @elseif($isEastGrinstead)
+        <div class="flex flex-col">
+            <div class="order-2 sm:order-1">
+                <p class="text-[15px] font-normal leading-relaxed sm:text-base lg:text-lg">Tyre let you down in East Grinstead? Dial <a href="{{ $tel }}" class="whitespace-nowrap font-semibold text-white underline decoration-white/40 underline-offset-2">{{ config('company.phone') }}</a> for {{ config('company.short_name') }}. Crawley is just down the road from you, so a fitting van can get to your street, your office car park or a safe layby without a long wait. We state the price before we add any travel, and a person answers at every hour.</p>
+                <p class="mt-4 text-[15px] font-semibold leading-relaxed sm:text-base lg:text-lg">What this means for you:</p>
+                <ul class="mt-2 space-y-2 text-[15px] leading-relaxed sm:text-base lg:text-lg">
+                    <li>Mobile tyre fitting outside your home in East Grinstead and the villages nearby</li>
+                    <li>Fresh tyres, repairs, breakdown help and battery rescue from a single van</li>
+                    <li>The cost named first, so nothing is a surprise</li>
+                    <li>A live voice on the line round the clock</li>
+                    <li>Our usual arrival is 30 to 60 minutes here, and the exact time is confirmed when you ring</li>
+                </ul>
+            </div>
+            <a href="{{ $tel }}" class="btn-on-brand order-1 mb-5 w-full sm:order-2 sm:mb-0 sm:mt-6 sm:w-auto">
+                <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                Call {{ config('company.phone') }}
+            </a>
+        </div>
     @else
         {{ $location['short_description'] }}
     @endif
@@ -280,6 +301,12 @@
 <section class="section-padding bg-ink-50">
     <div class="container-site">
         @include('locations.partials.portsmouth')
+    </div>
+</section>
+@elseif($isEastGrinstead)
+<section class="section-padding bg-ink-50">
+    <div class="container-site">
+        @include('locations.partials.east-grinstead')
     </div>
 </section>
 @else
@@ -355,6 +382,9 @@
         @elseif($isPortsmouth)
         <h2 class="font-display text-2xl font-bold tracking-tight text-white text-balance sm:text-3xl">Need mobile tyre fitting in Portsmouth?</h2>
         <p class="mx-auto mt-4 max-w-2xl text-brand-50/90">Flat tyre in Portsmouth right now? Ring {{ config('company.short_name') }}, {{ config('company.phone') }}. Tell us your location and we will quote a price and a candid arrival time.</p>
+        @elseif($isEastGrinstead)
+        <h2 class="font-display text-2xl font-bold tracking-tight text-white text-balance sm:text-3xl">Need mobile tyre fitting in East Grinstead?</h2>
+        <p class="mx-auto mt-4 max-w-2xl text-brand-50/90">Flat tyre in East Grinstead at this moment? Phone {{ config('company.short_name') }}, {{ config('company.phone') }}. Share your location and we will quote a price and a clear arrival time.</p>
         @else
         <h2 class="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">Book mobile help in {{ $location['title'] }}</h2>
         <p class="mx-auto mt-4 max-w-2xl text-brand-50/90">Call {{ config('company.phone') }}. We answer 24 hours a day, 7 days a week. Tell us the vehicle and where you are. We give you a price and an arrival time before we travel.</p>
