@@ -6,6 +6,71 @@
 
 @push('head')
 <link rel="preload" as="image" href="{{ asset('front-theme/assets/img/hero.jpg') }}" fetchpriority="high">
+{{-- Temporary Christmas notice styles. Remove with the notice after one week. --}}
+<style>
+    .christmas-notice {
+        position: relative;
+        z-index: 20;
+        padding: 1rem 0 0;
+    }
+    .christmas-notice__card {
+        display: flex;
+        flex-direction: column;
+        gap: 0.85rem;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        border-radius: 0.9rem;
+        background: rgba(15, 23, 34, 0.72);
+        padding: 1rem 1.1rem;
+        box-shadow: 0 16px 30px -20px rgba(11, 11, 11, 0.8);
+    }
+    .christmas-notice__label {
+        margin: 0;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #e4eaf1;
+    }
+    .christmas-notice__title {
+        margin: 0.2rem 0 0;
+        font-family: Sora, ui-sans-serif, system-ui, sans-serif;
+        font-size: 1.2rem;
+        font-weight: 700;
+        line-height: 1.25;
+        color: #fff;
+    }
+    .christmas-notice__copy {
+        margin: 0.45rem 0 0;
+        max-width: 42rem;
+        font-size: 0.92rem;
+        line-height: 1.55;
+        color: #ececeb;
+    }
+    .christmas-notice .btn-call {
+        width: 100%;
+        justify-content: center;
+    }
+    @media (min-width: 640px) {
+        .christmas-notice__card {
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.1rem 1.25rem;
+        }
+        .christmas-notice .btn-call {
+            width: auto;
+            flex-shrink: 0;
+        }
+    }
+    @media (min-width: 1024px) {
+        .christmas-notice {
+            padding-top: 1.25rem;
+        }
+        .christmas-notice__title {
+            font-size: 1.4rem;
+        }
+    }
+</style>
 @endpush
 
 @section('content')
@@ -16,6 +81,23 @@
          aria-hidden="true"></div>
     <div class="hero-home__overlay" aria-hidden="true"></div>
     <div class="hero-home__grain" aria-hidden="true"></div>
+
+    {{-- Temporary Christmas notice. Remove this block, and the matching styles above, after one week. --}}
+    <section class="christmas-notice" aria-labelledby="christmas-notice-heading">
+        <div class="container-site">
+            <div class="christmas-notice__card">
+                <div>
+                    <p class="christmas-notice__label">Christmas Day</p>
+                    <h2 id="christmas-notice-heading" class="christmas-notice__title">Merry Christmas. We are open.</h2>
+                    <p class="christmas-notice__copy">To everyone celebrating, we wish you a happy Christmas. AK Quick Mobile Tyres is open today and through the festive week. If a tyre lets you down, call {{ $company['phone'] }}. A person answers, day or night, and we tell you the price before we set off.</p>
+                </div>
+                <a href="{{ $tel }}" class="btn-call">
+                    <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                    Call {{ $company['phone'] }}
+                </a>
+            </div>
+        </div>
+    </section>
 
     <div class="container-site relative z-10 flex min-h-[inherit] flex-col justify-end py-14 sm:justify-center sm:py-16 lg:py-20">
         <div class="max-w-xl animate-fade-in-up sm:max-w-2xl lg:max-w-3xl">
